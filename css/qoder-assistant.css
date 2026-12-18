@@ -1,0 +1,334 @@
+/* MaruyaBot — floating helper widget for MaruyaAi Studio */
+
+.qa-root {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: var(--font-body, ui-sans-serif, system-ui, sans-serif);
+}
+
+.qa-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px 10px 11px;
+  border: 1px solid rgba(230, 168, 92, 0.45);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f2bd7a, #c98b3f);
+  color: #1d1206;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.qa-launcher:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.qa-launcher:active {
+  transform: translateY(0);
+}
+
+.qa-launcher-icon {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #1a1410;
+  color: #f2bd7a;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.qa-panel {
+  width: 372px;
+  max-width: calc(100vw - 32px);
+  height: min(560px, calc(100vh - 120px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line, #272c3a);
+  border-radius: 18px;
+  background: #12141c;
+  color: var(--text, #f0ece3);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+  animation: qa-pop 0.18s ease-out;
+}
+
+.qa-panel[hidden] {
+  display: none;
+}
+
+@keyframes qa-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.qa-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--line-soft, #1f2430);
+  background: linear-gradient(180deg, rgba(230, 168, 92, 0.12), transparent);
+}
+
+.qa-head-mark {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid rgba(230, 168, 92, 0.4);
+  background: #1a1c26;
+  color: var(--accent-strong, #f2bd7a);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.qa-head-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.qa-head-title {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.qa-head-sub {
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: var(--dim, #7c8394);
+}
+
+.qa-close {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted, #a3a9b8);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qa-close:hover {
+  color: var(--text, #f0ece3);
+  border-color: var(--line, #272c3a);
+}
+
+.qa-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #2e3445 transparent;
+}
+
+.qa-msg {
+  max-width: 88%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  white-space: pre-line;
+  word-wrap: break-word;
+}
+
+.qa-msg-bot {
+  align-self: flex-start;
+  border: 1px solid var(--line-soft, #1f2430);
+  border-bottom-left-radius: 4px;
+  background: #1a1d28;
+  color: var(--text, #f0ece3);
+}
+
+.qa-msg-user {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: rgba(230, 168, 92, 0.18);
+  border: 1px solid rgba(230, 168, 92, 0.32);
+  color: var(--accent-strong, #f2bd7a);
+}
+
+.qa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.qa-action-btn {
+  padding: 6px 10px;
+  border: 1px solid rgba(230, 168, 92, 0.4);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent-strong, #f2bd7a);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qa-action-btn:hover {
+  background: rgba(230, 168, 92, 0.14);
+}
+
+.qa-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 10px;
+}
+
+.qa-chip {
+  padding: 5px 10px;
+  border: 1px solid var(--line, #272c3a);
+  border-radius: 999px;
+  background: #191c25;
+  color: var(--muted, #a3a9b8);
+  font-family: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.qa-chip:hover {
+  color: var(--text, #f0ece3);
+  border-color: rgba(230, 168, 92, 0.45);
+}
+
+.qa-form {
+  display: flex;
+  gap: 8px;
+  padding: 11px 12px 12px;
+  border-top: 1px solid var(--line-soft, #1f2430);
+  background: #14161e;
+}
+
+.qa-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line, #272c3a);
+  border-radius: 10px;
+  background: #0f1117;
+  color: var(--text, #f0ece3);
+  font-family: inherit;
+  font-size: 0.86rem;
+}
+
+.qa-input::placeholder {
+  color: var(--dim, #7c8394);
+}
+
+.qa-input:focus {
+  outline: none;
+  border-color: rgba(230, 168, 92, 0.6);
+}
+
+.qa-send {
+  flex: none;
+  padding: 0 14px;
+  border: 1px solid rgba(230, 168, 92, 0.5);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f2bd7a, #c98b3f);
+  color: #1d1206;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qa-send:hover {
+  filter: brightness(1.05);
+}
+
+.qa-disclaimer {
+  padding: 0 14px 10px;
+  font-size: 0.68rem;
+  color: var(--dim, #7c8394);
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .qa-root {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    align-items: flex-end;
+  }
+
+  .qa-panel {
+    width: 100%;
+    max-width: none;
+    height: min(72vh, 560px);
+    border-radius: 16px;
+  }
+
+  .qa-launcher-label {
+    display: none;
+  }
+
+  .qa-launcher {
+    padding: 10px;
+  }
+}
+
+.qa-typing {
+  color: var(--muted, #a3a9b8);
+  font-style: italic;
+}
+
+.qa-typing-dots {
+  display: inline-block;
+  margin-left: 2px;
+  animation: qa-blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes qa-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.qa-send:disabled,
+.qa-chip:disabled,
+.qa-input:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
